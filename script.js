@@ -1756,7 +1756,7 @@ chatForm.addEventListener("submit", async function (event) {
             }
 
             // Send matching records to recommendation API
-            response = await fetch("http://localhost:3000/api/recommend", {
+            response = await fetch("https://ev-market-performance-insights-n6er.onrender.com/api/recommend", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -1778,7 +1778,7 @@ chatForm.addEventListener("submit", async function (event) {
         } else {
 
             // Existing general chatbot API
-            response = await fetch("http://localhost:3000/api/chat", {
+            response = await fetch("https://ev-market-performance-insights-n6er.onrender.com/api/chat", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -1789,12 +1789,19 @@ chatForm.addEventListener("submit", async function (event) {
             });
 
         }
+const data = await response.json();
 
-        const data = await response.json();
+let aiReply = data.reply || data.error || "No response received.";
 
-        loadingMessage.textContent =
-            data.reply || data.error || "No response received.";
+aiReply = aiReply
+    .replace(/^```(?:markdown|md|text)?\s*/i, "")
+    .replace(/\s*```$/, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
 
+loadingMessage.innerHTML = DOMPurify.sanitize(
+    marked.parse(aiReply)
+);
     } catch (error) {
 
         loadingMessage.textContent =
