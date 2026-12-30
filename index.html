@@ -1,15 +1,724 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>EV Market Performance and Insights</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Vehicle Market Performance and Insights</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1>Electric Vehicle Market Performance and Insights</h1>
-  <p>Interactive Tableau dashboard analysing 199,999 EVs across 7 market regions, 20 brands and 5 battery types (model years 2018 to 2026).</p>
 
-  <iframe src="https://public.tableau.com/views/EV_Project_17934715866840/EVDashboard?:showVizHome=no&:embed=true" width="1200" height="1400" frameborder="0"></iframe>
+  
 
-  <p>Built with Tableau Public.</p>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+
+    <div class="nav-brand">
+        <h2>EV MARKET</h2>
+        <span>INTELLIGENCE</span>
+    </div>
+
+    <ul class="nav-links">
+        <li>
+            <a href="#home" data-page="home">
+                <span class="nav-icon">⌂</span> Home
+            </a>
+        </li>
+
+        <li>
+            <a href="#dashboard" data-page="dashboard">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="#explorer" data-page="explorer">
+                <span class="nav-icon">⌕</span> EV Explorer
+            </a>
+        </li>
+
+        <li>
+            <a href="#about" data-page="about">
+                <span class="nav-icon">ⓘ</span> About
+            </a>
+        </li>
+    </ul>
+
+</nav>
+
+
+<main>
+
+
+
+        <!-- HOME PAGE -->
+     
+
+<section class="page-view" id="home">
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <!-- Left Side: Hero Text -->
+            <div class="hero-text">
+
+                <span class="hero-tag">
+                    ELECTRIC MOBILITY INTELLIGENCE
+                </span>
+
+                <h1>
+                    Explore EV Trends.
+                    <span>Discover Market Insights.</span>
+                </h1>
+
+                <p class="description">
+                    Explore the electric vehicle market through interactive
+                    data analytics and AI-powered insights. Understand market
+                    trends, compare manufacturers and discover meaningful
+                    patterns in the EV industry.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#ai-assistant"
+                       class="hero-btn primary-btn">
+                        ✦ Ask AI Assistant
+                    </a>
+
+                    <a href="#dashboard"
+                       class="hero-btn secondary-btn"
+                       onclick="showPage('dashboard'); return false;">
+                        Explore Analytics →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Right Side: Market Growth Visualization -->
+            <div class="hero-visual">
+
+                <div class="chart-heading">
+                    <span>EV MARKET ANALYTICS</span>
+                    <h3>Market Growth Overview</h3>
+                </div>
+
+                <div class="growth-chart">
+
+                    <div class="chart-arrow">↗</div>
+
+                    <div class="chart-bars">
+                        <div class="chart-bar bar-one"></div>
+                        <div class="chart-bar bar-two"></div>
+                        <div class="chart-bar bar-three"></div>
+                        <div class="chart-bar bar-four"></div>
+                        <div class="chart-bar bar-five"></div>
+                        <div class="chart-bar bar-six"></div>
+                    </div>
+
+                    <div class="chart-years">
+                        <span>2018</span>
+                        <span>2020</span>
+                        <span>2022</span>
+                        <span>2024</span>
+                        <span>2026</span>
+                    </div>
+
+                </div>
+
+                <p class="chart-caption">
+                    Exploring the evolution of electric mobility
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Dataset Statistics -->
+        <div class="hero-stats">
+
+            <div class="hero-stat">
+                <h2>100,000</h2>
+                <p>EV Records</p>
+            </div>
+
+            <div class="hero-stat">
+                <h2>200</h2>
+                <p>Manufacturers</p>
+            </div>
+
+            <div class="hero-stat">
+                <h2>7</h2>
+                <p>Market Regions</p>
+            </div>
+
+            <div class="hero-stat">
+                <h2>5</h2>
+                <p>Battery Technologies</p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- AI Assistant Section -->
+    <section class="ai-assistant" id="ai-assistant">
+
+        <div class="ai-heading">
+            <span>AI-POWERED EV INTELLIGENCE</span>
+            <h2>Ask Your EV Assistant</h2>
+            <p>
+                Ask questions about electric vehicles, market trends,
+                manufacturers and EV technologies.
+            </p>
+        </div>
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+                <div>
+                    <h3>EV Market AI Assistant</h3>
+                    <span>Powered by Gemini AI</span>
+                </div>
+                <span class="chat-status">● Online</span>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="bot-message">
+                    Hello! 👋 I'm your EV Market Assistant.
+                    Ask me anything about electric vehicles!
+                </div>
+
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask something about electric vehicles..."
+                    required
+                >
+
+                <button type="submit" id="sendChatButton">
+                    Send
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</section>
+
+        <!-- DASHBOARD PAGE -->
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page-view" id="dashboard">
+
+            <div class="dashboard-header">
+                <h2>EV Market Analytics</h2>
+                <p>Explore electric vehicle market performance and insights.</p>
+            </div>
+<!-- Dashboard Filters -->
+<div class="dashboard-filters">
+
+    <select id="dashCategory">
+        <option value="All">All Categories</option>
+    </select>
+
+    <select id="dashBattery">
+        <option value="All">All Battery Types</option>
+    </select>
+
+    <select id="dashRegion">
+        <option value="All">All Regions</option>
+    </select>
+
+    <select id="dashYear">
+        <option value="All">All Model Years</option>
+    </select>
+
+</div>
+
+<!-- Dashboard Action Buttons -->
+<div class="dashboard-actions">
+
+    <button id="resetDashboardFilters" type="button">
+        Reset Filters
+    </button>
+
+    <button id="exportDashboardCSV" type="button">
+        ↓ Export Filtered Data (CSV)
+    </button>
+
+</div>
+
+
+            <!-- KPI Cards -->
+            <div class="kpi-container">
+
+                <div class="kpi-card">
+                    <h3>Total Vehicles</h3>
+                    <p id="totalVehicles">Loading...</p>
+                </div>
+
+                <div class="kpi-card">
+                    <h3>Manufacturers</h3>
+                    <p id="totalManufacturers">Loading...</p>
+                </div>
+
+                <div class="kpi-card">
+                    <h3>Average Range</h3>
+                    <p id="averageRange">Loading...</p>
+                </div>
+
+                <div class="kpi-card">
+                    <h3>Average Price</h3>
+                    <p id="averagePrice">Loading...</p>
+                </div>
+
+            </div>
+
+            <!-- Charts -->
+            <div class="dashboard-charts">
+
+                <div class="chart-card">
+                    <h3>Vehicles by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Battery Type Distribution</h3>
+                    <canvas id="batteryChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>EV Market Growth</h3>
+                    <canvas id="yearChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Vehicles by Region</h3>
+                    <canvas id="regionChart"></canvas>
+                </div>
+
+            </div>
+
+            <!--EV MArket Story Section-->
+            <div class="story-section">
+                <h2>Explore EV Market Story</h2>
+                <p>Discover six detailed stories about the electric vehicle market.</p>
+
+                <button id="loadStoryButton">Explore EV Story</button>
+
+                <div id="storyContainer" style="display: none;">
+
+                    <div class="ev-story">
+
+                        <!-- Story Heading -->
+                        <div class="story-heading">
+                            <h2>Electric Vehicle Market Story</h2>
+                            <p>Discover key trends, technologies and insights shaping the EV market.</p>
+                        </div>
+
+                        <!-- Six Story Navigation Tabs -->
+                        <div class="story-tabs">
+                            <button class="story-tab active" data-story="overview">Overview</button>
+                            <button class="story-tab" data-story="growth">Market Growth</button>
+                            <button class="story-tab" data-story="brands">Top 10 Brands</button>
+                            <button class="story-tab" data-story="battery">Battery Technology</button>
+                            <button class="story-tab" data-story="range">Driving Range</button>
+                            <button class="story-tab" data-story="satisfaction">Customer Satisfaction</button>
+                        </div>
+
+                        <!-- Story Content Area -->
+                        <div class="story-content">
+
+                            <div class="story-main" id="storyMain">
+
+                                <!-- Overview Story -->
+                                <div id="overviewStory">
+
+                                    <!-- Overview KPI Cards -->
+                                    <div class="story-kpis">
+
+                                        <div class="story-kpi-card">
+                                            <h4>Total EV Models</h4>
+                                            <p id="storyTotalVehicles">Loading...</p>
+                                        </div>
+
+                                        <div class="story-kpi-card">
+                                            <h4>Total Annual Sales</h4>
+                                            <p id="storyTotalSales">Loading...</p>
+                                        </div>
+
+                                        <div class="story-kpi-card">
+                                            <h4>Average Driving Range</h4>
+                                            <p id="storyAverageRange">Loading...</p>
+                                        </div>
+
+                                        <div class="story-kpi-card">
+                                            <h4>Average Customer Rating</h4>
+                                            <p id="storyAverageRating">Loading...</p>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Overview Chart -->
+                                    <div class="story-chart-card">
+                                        <h3>Electric Vehicle Market Overview</h3>
+                                        <canvas id="storyOverviewChart"></canvas>
+                                    </div>
+
+                                    <!-- Market Insights -->
+                                    <div class="story-insights">
+                                        <h3>Key Market Insights</h3>
+                                        <ul id="overviewInsights">
+                                            <li>Market insights will appear here.</li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <!-- Market Growth Story -->
+                                <div id="growthStory" style="display: none;">
+
+                                    <div class="story-chart-card">
+                                        <h3>Electric Vehicle Market Growth</h3>
+                                        <p>Annual EV sales across different model years.</p>
+                                        <canvas id="storyGrowthChart"></canvas>
+                                    </div>
+
+                                    <div class="story-insights">
+                                        <h3>Market Growth Insights</h3>
+                                        <ul id="growthInsights">
+                                            <li>Market growth insights will appear here.</li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <!-- Top 10 Brands Story -->
+                                <div id="brandsStory" style="display: none;">
+
+                                    <div class="story-chart-card">
+                                        <h3>Top 10 Electric Vehicle Manufacturers</h3>
+                                        <p>Comparison of manufacturers based on total annual EV sales.</p>
+                                        <canvas id="storyBrandsChart"></canvas>
+                                    </div>
+
+                                    <div class="story-insights">
+                                        <h3>Leading Manufacturer Insights</h3>
+                                        <ul id="brandsInsights">
+                                            <li>Manufacturer insights will appear here.</li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <!-- Battery Technology Story -->
+                                <div id="batteryStory" style="display: none;">
+
+                                    <div class="story-chart-card">
+                                        <h3>Electric Vehicle Battery Technology Distribution</h3>
+                                        <p>Explore the popularity of different battery technologies.</p>
+                                        <canvas id="storyBatteryChart"></canvas>
+                                    </div>
+
+                                    <div class="story-insights">
+                                        <h3>Battery Technology Insights</h3>
+                                        <ul id="batteryInsights">
+                                            <li>Battery technology insights will appear here.</li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <!-- Driving Range Story -->
+                                <div id="rangeStory" style="display: none;">
+
+                                    <div class="story-chart-card">
+                                        <h3>Driving Range Across EV Categories</h3>
+                                        <p>Compare the average driving range of different vehicle categories.</p>
+                                        <canvas id="storyRangeChart"></canvas>
+                                    </div>
+
+                                    <div class="story-insights">
+                                        <h3>Driving Range Insights</h3>
+                                        <ul id="rangeInsights">
+                                            <li>Driving range insights will appear here.</li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <!-- Customer Satisfaction Story -->
+                                <div id="satisfactionStory" style="display: none;">
+
+                                    <div class="story-chart-card">
+                                        <h3>Customer Satisfaction Across EV Manufacturers</h3>
+                                        <p>Compare average customer ratings across leading manufacturers.</p>
+                                        <canvas id="storySatisfactionChart"></canvas>
+                                    </div>
+
+                                    <div class="story-insights">
+                                        <h3>Customer Satisfaction Insights</h3>
+                                        <ul id="satisfactionInsights">
+                                            <li>Customer satisfaction insights will appear here.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="story-insights">
+                                        <h3>Final Market Conclusion</h3>
+                                        <p id="storyConclusion">
+                                            Market conclusion will appear here.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Story Filters -->
+                            <aside class="story-filters">
+                                <h3>Story Filters</h3>
+
+                                <div class="story-filter-group">
+                                    <label for="storyYear">Model Year</label>
+                                    <select id="storyYear">
+                                        <option value="All">All Years</option>
+                                    </select>
+                                </div>
+
+                                <div class="story-filter-group">
+                                    <label for="storyRegion">Market Region</label>
+                                    <select id="storyRegion">
+                                        <option value="All">All Regions</option>
+                                    </select>
+                                </div>
+
+                                <div class="story-filter-group">
+                                    <label for="storyCategory">Vehicle Category</label>
+                                    <select id="storyCategory">
+                                        <option value="All">All Categories</option>
+                                    </select>
+                                </div>
+
+                                <div class="story-filter-group">
+                                    <label for="storyBattery">Battery Type</label>
+                                    <select id="storyBattery">
+                                        <option value="All">All Battery Types</option>
+                                    </select>
+                                </div>
+
+                            </aside>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- EV EXPLORER PAGE -->
+        <section class="page-view" id="explorer">
+
+            <div class="section-heading">
+                <h2>Explore Electric Vehicles</h2>
+                <p>Discover and compare electric vehicles based on your preferences.</p>
+            </div>
+
+            <div class="explorer-section">
+
+                <div class="explorer-container">
+
+                    <div class="search-box">
+                        <label for="searchVehicle">Search Vehicle</label>
+                        <input type="text" id="searchVehicle" placeholder="Enter vehicle name or manufacturer...">
+                    </div>
+
+                    <div class="filters">
+
+                        <div class="filter-group">
+                            <label for="categoryFilter">Vehicle Category</label>
+                            <select id="categoryFilter">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="batteryFilter">Battery Type</label>
+                            <select id="batteryFilter">
+                                <option value="">All Battery Types</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="regionFilter">Market Region</label>
+                            <select id="regionFilter">
+                                <option value="">All Regions</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+    <label for="sortVehicles">Sort By</label>
+    <select id="sortVehicles">
+        <option value="">Default Order</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="range-high">Driving Range: High to Low</option>
+        <option value="rating-high">Customer Rating: High to Low</option>
+    </select>
+</div>
+
+                        <div class="filter-group">
+                            <label for="maxPrice">Maximum Price (USD)</label>
+                            <input type="number" id="maxPrice" placeholder="Enter maximum budget" min="0">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="minRange">Minimum Driving Range (km)</label>
+                            <input type="number" id="minRange" placeholder="Enter minimum range" min="0">
+                        </div>
+
+                    </div>
+
+                   <div class="explorer-actions">
+
+    <button id="searchButton">Find Electric Vehicles</button>
+
+    <button id="resetFiltersButton" type="button">
+        Reset Filters
+    </button>
+
+</div>
+
+                    <div id="resultsCount"></div>
+
+                    <div id="vehicleResults">
+                        <p>Vehicle results will appear here.</p>
+                    </div>
+                    <button id="loadMoreButton" style="display: none;">
+    Load More Vehicles
+</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+  
+<!-- ABOUT PAGE -->
+<section class="page-view" id="about">
+
+    <div class="section-heading">
+        <h2>About EV Market Intelligence</h2>
+        <p>Discover the evolving electric vehicle market through data, insights and technology.</p>
+    </div>
+
+    <div class="explorer-container">
+
+        <!-- Platform Overview -->
+        <h3>About Our Platform</h3>
+        <p>
+            EV Market Intelligence is a data-driven platform designed to
+            explore and understand the growing electric vehicle industry.
+            It brings together vehicle specifications, manufacturer
+            performance and market data to provide meaningful insights
+            into the global EV landscape.
+        </p>
+
+        <!-- Mission -->
+        <h3>Our Mission</h3>
+        <p>
+            Our mission is to make electric vehicle market information
+            easier to understand and explore. We aim to help users
+            discover market trends, compare vehicle characteristics
+            and gain a better understanding of electric mobility.
+        </p>
+
+        <!-- Market Coverage -->
+        <h3>Market Data & Coverage</h3>
+        <p>
+            The platform covers a diverse range of electric vehicle
+            information across manufacturers, regions and model years.
+            Its dataset includes:
+        </p>
+
+        <ul>
+            <li>100,000 electric vehicle records</li>
+            <li>200 manufacturers</li>
+            <li>7 market regions</li>
+            <li>9 years of market data (2018–2026)</li>
+            <li>5 battery technologies</li>
+        </ul>
+
+      
+<!-- Technology -->
+<h3>Technology Behind the Platform</h3>
+
+<p>
+    Our platform combines modern frontend and backend technologies,
+    AI integration and data processing tools to deliver an interactive
+    electric vehicle market analytics experience.
+</p>
+
+<h4>Frontend Technologies</h4>
+<ul>
+    <li>HTML – Website structure</li>
+    <li>CSS – Styling and visual design</li>
+    <li>JavaScript – Interactive functionality</li>
+    <li>Chart.js – Data visualization</li>
+    <li>PapaParse – CSV data processing</li>
+</ul>
+
+<h4>Backend Technologies</h4>
+<ul>
+    <li>Node.js – Backend runtime environment</li>
+    <li>Express.js – Backend server framework</li>
+    <li>REST API – Frontend and backend communication</li>
+    <li>CORS – Cross-origin communication</li>
+</ul>
+
+<h4>AI Integration</h4>
+<ul>
+    <li>Google Gemini AI – AI-powered chatbot</li>
+    <li>@google/genai – Gemini API integration</li>
+</ul>
+
+<h4>Data & Configuration</h4>
+<ul>
+    <li>CSV Dataset – Electric vehicle market data</li>
+    <li>dotenv – Environment variable management</li>
+    <li>npm – Package management</li>
+</ul>
+
+       
+
+    </div>
+
+</section>
+
+
+    </main>
+
+    <footer>
+        <p>Electric Vehicle Market Performance and Insights</p>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+<!-- JavaScript Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
 </body>
+
 </html>
